@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070908">
+  <meta name="description" content="Supercomputing Club RBU — GPU computing, high-performance computing, AI systems and parallel programming at Ramdeobaba University, Nagpur.">
+  <title>Supercomputing Club RBU — The Future is Parallel</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#home">Skip to content</a>
+  <div id="gpu-3d-bg" class="gpu-3d-bg" aria-hidden="true"></div>
+
+  <!-- Fullscreen Native Intro Video at Start (no YouTube UI/pause button) -->
+  <div class="gpu-boot" id="gpu-boot" aria-label="NVIDIA intro video">
+    <div class="yt-intro-wrap">
+      <video id="intro-video" src="intro.mp4" autoplay muted playsinline preload="auto"></video>
+    </div>
+    <div class="gpu-boot-controls">
+      <button class="gpu-boot-sound" id="gpu-boot-sound" type="button" aria-label="Unmute video">🔊 SOUND</button>
+      <button class="gpu-boot-skip" id="gpu-boot-skip" type="button" aria-label="Skip intro">SKIP ⏭</button>
+    </div>
+  </div>
+
+  <!-- ══ Upcoming Event Corner Popup ══ -->
+  <aside class="event-popup" id="event-modal" role="dialog" aria-labelledby="event-modal-title" aria-describedby="event-modal-desc">
+    <button class="event-modal-close" id="event-modal-close" type="button" aria-label="Close event announcement">×</button>
+    <div class="event-modal-badge"><span class="dot"></span> 3RD &amp; 4TH DEC · RBU</div>
+    <h2 id="event-modal-title">Two Days. Real Concepts.<br><em>NVIDIA DGX B200.</em></h2>
+    <p class="event-modal-desc" id="event-modal-desc">
+      AI &amp; ML from the basics to live hands-on time with RBU's own <strong style="color:var(--accent)">DGX B200</strong>. Open to 2nd &amp; 3rd year RBU students.
+    </p>
+    <div class="event-modal-actions">
+      <!-- Replace href below with your actual Google Form link -->
+      <a class="btn" href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" rel="noopener noreferrer">Register for Event ↗</a>
+      <button class="btn-secondary-sm" id="event-modal-remind" type="button">Later</button>
+    </div>
+    <div class="event-modal-socials">
+      <a href="https://www.instagram.com/supercomputingclub_rbu/?hl=en" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      <a href="https://www.linkedin.com/company/supercomputing-club-rbu/posts/?feedView=all" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+    <div class="event-modal-scanline"></div>
+  </aside>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Supercomputing Club RBU home">
+        <span class="brand-mark"><img src="logo_image.jpg" alt="Supercomputing Club RBU logo"></span>
+        <span class="brand-copy"><strong>SUPERCOMPUTING</strong><small>CLUB · RBU</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#events">Events</a>
+        <a href="#team">Team</a>
+        <a href="#projects">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME HERO -->
+    <section class="wrap home-hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> RAMDEOBABA UNIVERSITY · NAGPUR</div>
+        <h1 class="hero-title">THINK IN<br><em>PETAFLOPS.</em></h1>
+        <p class="hero-lede">RBU's student-driven supercomputing collective — mastering CUDA kernels, distributed AI training, and bare-metal performance on campus NVIDIA DGX B200 systems.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#about">About the club <span>↗</span></a>
+          <a class="btn secondary" href="#events">Explore workshops <span>→</span></a>
+        </div>
+        <div class="hero-under">KERNELS · CLUSTERS · TENSORS · DISCOVERY</div>
+      </div>
+
+      <div class="hero-code" aria-label="Sample CUDA code terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dots"><i></i><i></i><i></i></div>
+          <span>rbu@supercomputing:~/kernels</span>
+          <span>CUDA / C++</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-title">
+            <span>// LIVE_KERNEL_PREVIEW</span>
+            <div class="code-tabs">
+              <button class="code-tab active" data-code="vector">VECTOR ADD</button>
+              <button class="code-tab" data-code="matrix">MATMUL</button>
+              <button class="code-tab" data-code="torch">PYTORCH</button>
+            </div>
+          </div>
+          <div class="code-lines" id="code-output"></div>
+          <div class="code-float">THREADS IN MOTION · 001</div>
+        </div>
+        <div class="terminal-bottom"><span>DEVICE: GPU</span><span>STATUS: <b>READY ●</b></span></div>
+      </div>
+    </section>
+
+    <!-- MARQUEE RIBBON -->
+    <div class="code-ribbon" aria-label="Club focus areas">
+      <div class="ribbon-track">
+        <span>GPU COMPUTING</span><i>✳</i><span>CUDA PROGRAMMING</span><i>✳</i><span>HIGH-PERFORMANCE COMPUTING</span><i>✳</i><span>AI INFRASTRUCTURE</span><i>✳</i><span>PARALLEL SYSTEMS</span><i>✳</i><span>SCIENTIFIC COMPUTING</span><i>✳</i>
+        <span>GPU COMPUTING</span><i>✳</i><span>CUDA PROGRAMMING</span><i>✳</i><span>HIGH-PERFORMANCE COMPUTING</span><i>✳</i><span>AI INFRASTRUCTURE</span><i>✳</i><span>PARALLEL SYSTEMS</span><i>✳</i><span>SCIENTIFIC COMPUTING</span><i>✳</i>
+      </div>
+    </div>
+
+    <!-- MISSION -->
+    <section class="section mission-section">
+      <div class="wrap mission-grid">
+        <div class="mission-copy reveal">
+          <div class="section-label">SEC.01 // MISSION</div>
+          <h2>Make powerful computing <em class="accent">understandable.</em></h2>
+          <p>Supercomputing Club RBU exists to connect classroom foundations with the technologies used to solve computationally demanding problems. We learn how modern compute systems work, build with them and share what we discover.</p>
+          <a class="text-link" href="#about">More about the club <span>↗</span></a>
+        </div>
+        <div class="mission-nodes reveal">
+          <div class="mission-node">
+            <div class="mission-node-bar"><span>pcs://mission/01_learn</span><span class="mission-dots"><i></i><i></i><i></i></span></div>
+            <div class="mission-node-body"><span class="node-no">01</span><div><h3>01_LEARN</h3><p>Hands-on learning in CUDA, GPU architecture, AI systems and HPC fundamentals.</p></div></div>
+          </div>
+          <div class="mission-node">
+            <div class="mission-node-bar"><span>pcs://mission/02_build</span><span class="mission-dots"><i></i><i></i><i></i></span></div>
+            <div class="mission-node-body"><span class="node-no">02</span><div><h3>02_BUILD</h3><p>Collaborative projects that turn concepts into working, demonstrable systems.</p></div></div>
+          </div>
+          <div class="mission-node">
+            <div class="mission-node-bar"><span>pcs://mission/03_connect</span><span class="mission-dots"><i></i><i></i><i></i></span></div>
+            <div class="mission-node-body"><span class="node-no">03</span><div><h3>03_CONNECT</h3><p>Technical talks, peer learning, research exposure and industry interaction.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT WE DO -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-label">SEC.02 // ACTIVE_PROTOCOLS</div><h2>What we <em class="accent">do.</em></h2></div>
+          <p>From your first GPU kernel to a team-built system, explore the activities that turn curiosity into practical capability.</p>
+        </div>
+        <div class="grid-4">
+          <article class="panel feature-card reveal"><div class="panel-kicker"><span>NODE-A1</span><span>01 / WORKSHOPS</span></div><span class="index-mark">01</span><h3>Technical workshops</h3><p>CUDA, PyTorch, Linux, GPU architecture and performance fundamentals—learn by doing.</p><div class="meta">BEGINNER FRIENDLY · HANDS ON</div></article>
+          <article class="panel feature-card reveal"><div class="panel-kicker"><span>NODE-A2</span><span>02 / PROJECTS</span></div><span class="index-mark">02</span><h3>Build together</h3><p>Work on GPU programming, AI pipelines, simulation and parallel computing projects.</p><div class="meta">TEAM BASED · PORTFOLIO</div></article>
+          <article class="panel feature-card reveal"><div class="panel-kicker"><span>NODE-B1</span><span>03 / CHALLENGES</span></div><span class="index-mark">03</span><h3>Hackathons &amp; challenges</h3><p>Put your ideas under pressure through optimization tasks and collaborative build sprints.</p><div class="meta">PROBLEM SOLVING · EXPERIMENTS</div></article>
+          <article class="panel feature-card reveal"><div class="panel-kicker"><span>NODE-B2</span><span>04 / COMMUNITY</span></div><span class="index-mark">04</span><h3>Research &amp; connections</h3><p>Learn from peers, faculty, researchers and practitioners working across compute domains.</p><div class="meta">MENTORSHIP · COLLABORATION</div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFRASTRUCTURE -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-label">SEC.03 // COMPUTE_INFRASTRUCTURE</div><h2>Learn on <em class="accent">real systems.</em></h2></div>
+          <p>Explore the hardware and software stack that powers modern accelerated computing.</p>
+        </div>
+        <div class="grid-2">
+          <div class="panel reveal"><div class="panel-kicker"><span>RBU COMPUTE FACILITY</span><span>INFRA / 01</span></div><h3>NVIDIA DGX B200</h3><p>Exposure to university GPU infrastructure for learning and approved research activities. Access is subject to university authorization, facility availability and usage policies.</p><div class="meta" style="margin-top:22px">GPU SYSTEMS · AI WORKLOADS · HPC</div></div>
+          <div class="panel reveal"><div class="panel-kicker"><span>THE COMPUTE STACK</span><span>INFRA / 02</span></div><h3>From code to clusters</h3><p>Understand the full journey: programming models, GPU execution, memory movement, distributed training, profiling and system-level performance.</p><div class="meta" style="margin-top:22px">CUDA · PYTORCH · LINUX · DISTRIBUTED COMPUTE</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-label">SEC.04 // ABOUT_THE_CLUB</div><h2>Built by students.<br><em class="accent">For the curious.</em></h2></div>
+          <p>Supercomputing Club RBU is a student-led technical community at Ramdeobaba University focused on GPU computing, HPC, AI infrastructure and parallel systems.</p>
+        </div>
+
+        <p class="about-statement reveal" style="margin-bottom:48px">AI, scientific discovery, graphics, robotics and large-scale data systems increasingly depend on <em>parallel computation.</em> We help students understand the systems beneath the software—and learn how to use them.</p>
+
+        <div class="grid-3">
+          <article class="panel reveal"><div class="panel-kicker"><span>01 / HARDWARE</span><span>CORE</span></div><h3>GPU &amp; computer architecture</h3><p>Execution units, memory hierarchy, interconnects, accelerators and performance bottlenecks.</p></article>
+          <article class="panel reveal"><div class="panel-kicker"><span>02 / SYSTEMS</span><span>CORE</span></div><h3>HPC &amp; parallel computing</h3><p>Concurrency, CUDA, multi-GPU computing, distributed systems and scientific workloads.</p></article>
+          <article class="panel reveal"><div class="panel-kicker"><span>03 / APPLICATIONS</span><span>CORE</span></div><h3>AI &amp; accelerated software</h3><p>Deep learning, model training, inference systems, computer vision and AI infrastructure.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section class="section" id="events">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-label">SEC.05 // EVENT_STREAM</div><h2>Upcoming <em class="accent">programs.</em></h2></div>
+          <p>Two days, real concepts, and hands-on time with RBU's NVIDIA DGX B200 system.</p>
+        </div>
+
+        <!-- Featured Event Spotlight: 3rd & 4th December -->
+        <article class="panel event-spotlight reveal">
+          <div class="panel-kicker">
+            <span>FLAGSHIP EVENT // 3RD &amp; 4TH DECEMBER</span>
+            <span class="status-pill">● REGISTRATION OPEN</span>
+          </div>
+          <div class="spotlight-grid">
+            <div class="spotlight-copy">
+              <h3>Two Days. Real Concepts. <em class="accent">NVIDIA DGX B200.</em></h3>
+              <p>Ever wondered how ChatGPT or Claude actually think, why everyone is fighting over GPUs, or what happens when a model trains for hours on the machines behind modern AI? Even if you've closed Kaggle after seeing "F1 score" or feel unsure about Linux—this is built for you.</p>
+              <p class="spotlight-sub">Go from AI &amp; ML fundamentals all the way to live hands-on time with <strong>Ramdeobaba University's own NVIDIA DGX B200 system</strong>. No prior experience required.</p>
+              <div class="spotlight-tags">
+                <span class="tag green">📅 3RD &amp; 4TH DECEMBER</span>
+                <span class="tag green">🎯 2ND &amp; 3RD YEAR · RBU</span>
+                <span class="tag">NO PRIOR EXPERIENCE NEEDED</span>
+                <span class="tag">LINUX + AI/ML + DGX B200</span>
+              </div>
+            </div>
+            <div class="spotlight-cta">
+              <div class="spotlight-box">
+                <div class="mini-label">EVENT ACCESS</div>
+                <div class="spotlight-date">03–04 DEC</div>
+                <p>RBU Campus · Live DGX B200 Demo &amp; Hands-On</p>
+                <!-- Replace the href below with your Google Form URL -->
+                <a class="btn" href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" rel="noopener noreferrer">Register for Event <span>↗</span></a>
+                <div class="spotlight-socials">
+                  <a href="https://www.instagram.com/supercomputingclub_rbu/?hl=en" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                  <a href="https://www.linkedin.com/company/supercomputing-club-rbu/posts/?feedView=all" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="event-filters">
+          <button class="filter-btn active" data-filter="all">All programs</button>
+          <button class="filter-btn" data-filter="workshop">Workshops</button>
+          <button class="filter-btn" data-filter="challenge">Challenges</button>
+          <button class="filter-btn" data-filter="community">Community</button>
+        </div>
+
+        <div class="event-list">
+          <article class="event-card" data-category="workshop"><div class="event-date">DATE TBA<strong>01 / LAB</strong></div><div><h3>CUDA Fundamentals Lab</h3><p>Understand kernels, threads, blocks and memory movement by writing and running your first GPU program.</p></div><div class="event-side"><span class="tag green">WORKSHOP</span><small>LEVEL · BEGINNER</small></div></article>
+          <article class="event-card" data-category="workshop"><div class="event-date">DATE TBA<strong>02 / GPU</strong></div><div><h3>Train an AI Model on GPU</h3><p>Explore tensors, model training, GPU utilization and evaluation through a guided PyTorch exercise.</p></div><div class="event-side"><span class="tag green">WORKSHOP</span><small>LEVEL · BEGINNER / INTERMEDIATE</small></div></article>
+          <article class="event-card" data-category="challenge"><div class="event-date">DATE TBA<strong>03 / BUILD</strong></div><div><h3>Parallel Performance Challenge</h3><p>Work in teams to compare sequential and parallel implementations, profile bottlenecks and improve runtime.</p></div><div class="event-side"><span class="tag">CHALLENGE</span><small>TEAM BASED</small></div></article>
+          <article class="event-card" data-category="community"><div class="event-date">DATE TBA<strong>04 / MEET</strong></div><div><h3>Compute Community Meet</h3><p>Share project ideas, discuss research directions and connect with students exploring advanced computing.</p></div><div class="event-side"><span class="tag">COMMUNITY</span><small>OPEN SESSION</small></div></article>
+          <article class="event-card" data-category="workshop"><div class="event-date">DATE TBA<strong>05 / SYSTEMS</strong></div><div><h3>Inside High-Performance Computing</h3><p>Get introduced to Linux workflows, job scheduling, multi-GPU workloads and responsible shared-compute usage.</p></div><div class="event-side"><span class="tag green">WORKSHOP</span><small>LEVEL · INTRODUCTORY</small></div></article>
+        </div>
+
+        <div class="calendar-note"><strong>[ SCHEDULE PENDING ]</strong> Confirmed dates and registration links will appear here. Follow the club's official communication channels once published.</div>
+      </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section class="section" id="team">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="section-label">SEC.06 // CORE_TEAM</div><h2>The people behind <em class="accent">the system.</em></h2></div>
+          <p>Hover or tap any flashcard to inspect role responsibilities.</p>
+        </div>
+
+        <div class="flashcard-grid">
+          <!-- 01 President -->
+          <div class="flashcard reveal" tabindex="0" role="button" aria-label="President flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="panel-kicker"><span>ROLE / 01</span><span class="status-pill">● ACTIVE</span></div>
+                <div class="flashcard-photo"><img src="club_member_images/president.jpeg" alt="President — Supercomputing Club RBU" loading="lazy"></div>
+                <h3>President</h3>
+                <p class="role-sub">CLUB LEADERSHIP</p>
+                <span class="flip-hint">FLIP ↻</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="panel-kicker"><span>ROLE / 01</span><span>LEADERSHIP</span></div>
+                <h3>President</h3>
+                <p class="role-sub">CLUB LEADERSHIP</p>
+                <div class="flashcard-desc">Leads overall club vision, Ramdeobaba University coordination, industry partnerships, and strategic direction across all technical and community tracks.</div>
+                <div class="flashcard-tags"><span>VISION</span><span>STRATEGY</span><span>RBU</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 Vice President -->
+          <div class="flashcard reveal" tabindex="0" role="button" aria-label="Vice President flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="panel-kicker"><span>ROLE / 02</span><span class="status-pill">● ACTIVE</span></div>
+                <div class="flashcard-photo"><img src="club_member_images/vice_president.jpeg" alt="Vice President — Supercomputing Club RBU" loading="lazy"></div>
+                <h3>Vice President</h3>
+                <p class="role-sub">EXECUTIVE OPERATIONS</p>
+                <span class="flip-hint">FLIP ↻</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="panel-kicker"><span>ROLE / 02</span><span>LEADERSHIP</span></div>
+                <h3>Vice President</h3>
+                <p class="role-sub">EXECUTIVE OPERATIONS</p>
+                <div class="flashcard-desc">Drives semester program planning, member onboarding, cross-team execution, and day-to-day coordination between technical and event teams.</div>
+                <div class="flashcard-tags"><span>OPERATIONS</span><span>PLANNING</span><span>EXECUTION</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 Events Lead -->
+          <div class="flashcard reveal" tabindex="0" role="button" aria-label="Events Lead flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="panel-kicker"><span>ROLE / 03</span><span class="status-pill">● ACTIVE</span></div>
+                <div class="flashcard-photo"><img src="club_member_images/events_lead.jpeg" alt="Events Lead — Supercomputing Club RBU" loading="lazy"></div>
+                <h3>Events Lead</h3>
+                <p class="role-sub">EVENTS &amp; WORKSHOPS</p>
+                <span class="flip-hint">FLIP ↻</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="panel-kicker"><span>ROLE / 03</span><span>COMMUNITY</span></div>
+                <h3>Events Lead</h3>
+                <p class="role-sub">EVENTS &amp; WORKSHOPS</p>
+                <div class="flashcard-desc">Organizes GPU hackathons, technical workshops, guest speaker sessions, and campus-wide supercomputing outreach at RBU.</div>
+                <div class="flashcard-tags"><span>HACKATHONS</span><span>SESSIONS</span><span>OUTREACH</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 Media Lead -->
+          <div class="flashcard reveal" tabindex="0" role="button" aria-label="Media Lead flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="panel-kicker"><span>ROLE / 04</span><span class="status-pill">● ACTIVE</span></div>
+                <div class="flashcard-photo"><img src="club_member_images/media_lead.jpeg" alt="Media Lead — Supercomputing Club RBU" loading="lazy"></div>
+                <h3>Media Lead</h3>
+                <p class="role-sub">DESIGN &amp; CONTENT</p>
+                <span class="flip-hint">FLIP ↻</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="panel-kicker"><span>ROLE / 04</span><span>MEDIA</span></div>
+                <h3>Media Lead</h3>
+                <p class="role-sub">DESIGN &amp; CONTENT</p>
+                <div class="flashcard-desc">Crafts brand visuals, event coverage, technical storytelling, and official club presence across Instagram and LinkedIn.</div>
+                <div class="flashcard-tags"><span>BRANDING</span><span>SOCIAL</span><span>COVERAGE</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 Tech AI/ML Lead -->
+          <div class="flashcard reveal" tabindex="0" role="button" aria-label="Tech AI/ML Lead flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="panel-kicker"><span>ROLE / 05</span><span class="status-pill">● ACTIVE</span></div>
+                <div class="flashcard-photo"><img src="club_member_images/tech_ml_lead.jpeg" alt="Tech AI/ML Lead — Supercomputing Club RBU" loading="lazy"></div>
+                <h3>Tech AI/ML Lead</h3>
+                <p class="role-sub">AI &amp; MACHINE LEARNING</p>
+                <span class="flip-hint">FLIP ↻</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="panel-kicker"><span>ROLE / 05</span><span>TECHNICAL</span></div>
+                <h3>Tech AI/ML Lead</h3>
+                <p class="role-sub">AI &amp; MACHINE LEARNING</p>
+                <div class="flashcard-desc">Leads deep learning tracks, PyTorch &amp; multi-GPU model training workshops, and AI systems research initiatives.</div>
+                <div class="flashcard-tags"><span>PYTORCH</span><span>DEEP LEARNING</span><span>AI</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06 Tech AI/ML Co-Lead -->
+          <div class="flashcard reveal" tabindex="0" role="button" aria-label="Tech AI/ML Co-Lead flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="panel-kicker"><span>ROLE / 06</span><span class="status-pill">● ACTIVE</span></div>
+                <div class="flashcard-photo"><img src="club_member_images/Tech_AiML_Colead.jpeg" alt="Tech AI/ML Co-Lead — Supercomputing Club RBU" loading="lazy"></div>
+                <h3>Tech AI/ML Co-Lead</h3>
+                <p class="role-sub">AI &amp; MACHINE LEARNING</p>
+                <span class="flip-hint">FLIP ↻</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="panel-kicker"><span>ROLE / 06</span><span>TECHNICAL</span></div>
+                <h3>Tech AI/ML Co-Lead</h3>
+                <p class="role-sub">AI &amp; MACHINE LEARNING</p>
+                <div class="flashcard-desc">Mentors student ML project teams, runs applied AI labs, and supports reproducible training &amp; evaluation workflows.</div>
+                <div class="flashcard-tags"><span>APPLIED ML</span><span>MENTORING</span><span>LABS</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 07 Tech Operations Lead -->
+          <div class="flashcard reveal" tabindex="0" role="button" aria-label="Tech Operations Lead flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="panel-kicker"><span>ROLE / 07</span><span class="status-pill">● ACTIVE</span></div>
+                <div class="flashcard-photo"><img src="club_member_images/Tech_Operations_Lead.jpeg" alt="Tech Operations Lead — Supercomputing Club RBU" loading="lazy"></div>
+                <h3>Tech Operations Lead</h3>
+                <p class="role-sub">SYSTEMS &amp; INFRA</p>
+                <span class="flip-hint">FLIP ↻</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="panel-kicker"><span>ROLE / 07</span><span>OPERATIONS</span></div>
+                <h3>Tech Operations Lead</h3>
+                <p class="role-sub">SYSTEMS &amp; INFRA</p>
+                <div class="flashcard-desc">Manages DGX B200 workflows, Linux &amp; container tooling, CUDA environments, and technical infrastructure reliability.</div>
+                <div class="flashcard-tags"><span>DGX B200</span><span>LINUX</span><span>CUDA</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 08 Tech Operations Co-Lead -->
+          <div class="flashcard reveal" tabindex="0" role="button" aria-label="Tech Operations Co-Lead flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="panel-kicker"><span>ROLE / 08</span><span class="status-pill">● ACTIVE</span></div>
+                <div class="flashcard-photo"><img src="club_member_images/Tech_Operations_Co-Lead.jpeg" alt="Tech Operations Co-Lead — Supercomputing Club RBU" loading="lazy"></div>
+                <h3>Tech Operations Co-Lead</h3>
+                <p class="role-sub">SYSTEMS &amp; INFRA</p>
+                <span class="flip-hint">FLIP ↻</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="panel-kicker"><span>ROLE / 08</span><span>OPERATIONS</span></div>
+                <h3>Tech Operations Co-Lead</h3>
+                <p class="role-sub">SYSTEMS &amp; INFRA</p>
+                <div class="flashcard-desc">Coordinates cluster readiness, workshop lab setups, and hands-on compute support for student teams.</div>
+                <div class="flashcard-tags"><span>CLUSTER</span><span>LABS</span><span>SUPPORT</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION (BLANK / COMING SOON) -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="coming-soon-block reveal">
+          <div class="cs-terminal">
+            <div class="terminal-bar"><div class="terminal-dots"><i></i><i></i><i></i></div><span>rbu@supercomputing:~/projects</span><span>STATUS</span></div>
+            <div class="terminal-body">
+              <div class="cs-code-lines">
+                <div><span class="ln">01</span><span class="kw">status</span> = <span class="fn">"INITIALIZING"</span></div>
+                <div><span class="ln">02</span><span class="comment">// No published projects yet</span></div>
+                <div><span class="ln">03</span><span class="comment">// Teams &amp; tracks are forming</span></div>
+                <div><span class="ln">04</span><span class="kw">ETA</span> = <span class="fn">"COMING SOON"</span></div>
+                <div><span class="ln">05</span><span class="comment">// Check back after club launch</span></div>
+                <div><span class="ln">06</span><span class="code-cursor"></span></div>
+              </div>
+            </div>
+            <div class="terminal-bottom"><span>DEVICE: RBU COMPUTE</span><span>STATUS: <b>PENDING ◌</b></span></div>
+          </div>
+
+          <div class="cs-info">
+            <div class="section-label">SEC.07 // PROJECT_POOL</div>
+            <h2>Projects are<br><em class="accent">on the way.</em></h2>
+            <p class="muted">We haven't published any club projects yet. Once teams are assembled and experiments are cleared for release, repositories, benchmarks and demos will appear right here.</p>
+            <div class="cs-tags">
+              <span class="tag">CUDA PROGRAMMING</span>
+              <span class="tag">GPU KERNELS</span>
+              <span class="tag">AI SYSTEMS</span>
+              <span class="tag">HPC &amp; DISTRIBUTED</span>
+            </div>
+            <div class="cs-notice"><span class="ok">◌</span> &nbsp;This section will be populated as member projects are approved.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap system-footer">
+    <span><span class="ok">● SYSTEM ONLINE</span> · RBU_SUPERCOMPUTING_CLUB</span>
+    <span class="metrics"><span>MODE: PARALLEL</span><span>LOCATION: NAGPUR, IN</span><span>STATUS: <b class="ok">ACTIVE</b></span></span>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <span class="brand-mark"><img src="logo_image.jpg" alt="Supercomputing Club RBU logo"></span>
+            <span class="brand-copy"><strong>SUPERCOMPUTING</strong><small>CLUB · RBU</small></span>
+          </a>
+          <p>A student community exploring the compute stack behind modern AI, scientific computing and high-performance systems—one experiment at a time.</p>
+        </div>
+        <div class="footer-links">
+          <h4>/ NAVIGATE</h4>
+          <a href="#home">› Home</a>
+          <a href="#about">› About</a>
+          <a href="#events">› Events</a>
+          <a href="#team">› Team</a>
+          <a href="#projects">› Projects</a>
+        </div>
+        <div class="footer-links">
+          <h4>/ CONNECT</h4>
+          <a href="https://www.linkedin.com/company/supercomputing-club-rbu/posts/?feedView=all" target="_blank" rel="noopener noreferrer">› LinkedIn ↗</a>
+          <a href="https://www.instagram.com/supercomputingclub_rbu/?hl=en" target="_blank" rel="noopener noreferrer">› Instagram ↗</a>
+          <a href="#events">› Workshops</a>
+          <a href="#projects">› Project pool</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span class="year"></span> SUPERCOMPUTING CLUB RBU</span>
+        <span>RAMDEOBABA UNIVERSITY · <b>NAGPUR, INDIA</b></span>
+        <span>BUILD THE COMPUTE FUTURE.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <script src="gpu-bg.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
